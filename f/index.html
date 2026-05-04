@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شحن فري فاير - أفضل خدمة شحن العملات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #FF0000 0%, #8B0000 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000000" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 150px 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF0000 0%, #8B0000 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #FF0000;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #FF0000;
+            margin-bottom: 1rem;
+        }
+
+        /* Recipes Section */
+        .recipes {
+            background: #FFF5E6;
+            padding: 4rem 2rem;
+        }
+
+        .recipes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: scale(1.05);
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-card h4 {
+            color: #FF0000;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-time {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            color: #FF0000;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2C3E50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #FF0000;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FF0000;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+        }
+
+        /* Top-up Section */
+        .registration {
+            background: linear-gradient(135deg, #FF0000 0%, #8B0000 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .registration-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .registration-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .registration-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .price-box {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: white;
+            color: #FF0000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-send-code {
+            padding: 0.8rem 1rem;
+            background: #FF0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-send-code:hover {
+            background: #8B0000;
+        }
+
+        .btn-send-code:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🔥 شحن فري فاير</div>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#about">عننا</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>اشحن عملات فري فاير بأسرع وقت</h1>
+        <p>خدمة شحن موثوقة وآمنة لجميع اللاعبين</p>
+        <button id="form-group" class="cta-button">ابدأ الشحن الآن</button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">لماذا تختارنا؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>شحن فوري</h3>
+                <p>استلام العملات في حسابك خلال دقائق</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>آمن وموثوق</h3>
+                <p>نظام دفع آمن ومعتمد من جميع البنوك</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>أسعار تنافسية</h3>
+                <p>أفضل الأسعار في السوق مع عروض خاصة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>دعم 24/7</h3>
+                <p>فريق دعم فني متاح على مدار الساعة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>شحن عالمي</h3>
+                <p>خدمة شحن متاحة لجميع الدول والمناطق</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>آلاف العملاء</h3>
+                <p>أكثر من 100,000 عميل راضي عن خدماتنا</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="recipes" id="packages">
+        <div class="recipes-container">
+            <h2 class="section-title">باقات الشحن المتاحة</h2>
+            <div class="recipes-grid">
+                <div class="recipe-card">
+                    <div class="recipe-image">💎 100</div>
+                    <div class="recipe-content">
+                        <h4>باقة 100 ماسة</h4>
+                        <p class="recipe-time">💰 180 دينار</p>
+                        <p>ماسات إضافية لشراء الأسلحة والعناصر</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">💎 310</div>
+                    <div class="recipe-content">
+                        <h4>باقة 310 ماسة</h4>
+                        <p class="recipe-time">💰 540 دينار</p>
+                        <p>ماسات مع بونص إضافي للعب الممتع</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">💎 520</div>
+                    <div class="recipe-content">
+                        <h4>باقة 520 ماسة</h4>
+                        <p class="recipe-time">💰 900 دينار</p>
+                        <p>أفضل باقة للعب الطويل والتحديات</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">💎 1080</div>
+                    <div class="recipe-content">
+                        <h4>باقة 1080 ماسة</h4>
+                        <p class="recipe-time">💰 1800 دينار</p>
+                        <p>باقة كبيرة مع هدايا حصرية</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">💎 2180</div>
+                    <div class="recipe-content">
+                        <h4>باقة 2180 ماسة</h4>
+                        <p class="recipe-time">💰 3600 دينار</p>
+                        <p>الباقة الأكبر مع أقصى التوفير</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <div class="recipe-image">🎁</div>
+                    <div class="recipe-content">
+                        <h4>باقة مخصصة</h4>
+                        <p class="recipe-time">💰 حسب الطلب</p>
+                        <p>اطلب الكمية التي تريدها بالسعر الأفضل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top-up Section -->
+    <section class="registration">
+        <div class="registration-container">
+            <h2 class="registration-title">🔥 شحن فري فاير الآن</h2>
+            <p class="registration-subtitle">اختر الباقة المناسبة وادفع بأمان</p>
+            
+            <div class="price-box">
+                <div class="price-label">الباقات المتاحة</div>
+                <div class="price-amount">
+                    <span>💎</span>
+                    <span>100 - 2180 ماسة</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleTopUp(event)">
+                <div class="form-group">
+                    <label for="playerId">معرف اللاعب (Player ID)</label>
+                    <input 
+                        type="text" 
+                        id="playerId" 
+                        name="playerId" 
+                        placeholder="أدخل معرف اللاعب" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="package">الباقة المطلوبة</label>
+                    <select id="package" name="package" required>
+                        <option value="">اختر الباقة</option>
+                        <option value="100-180">100 ماسة - 180 دينار</option>
+                        <option value="310-540">310 ماسة - 540 دينار</option>
+                        <option value="520-900">520 ماسة - 900 دينار</option>
+                        <option value="1080-1800">1080 ماسة - 1800 دينار</option>
+                        <option value="2180-3600">2180 ماسة - 3600 دينار</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="example@email.com" 
+                            required
+                            style="flex: 1;"
+                        >
+                        <button type="button" id="sendCodeBtn" class="btn-send-code">إرسال الكود</button>
+                    </div>
+                    <small id="emailFeedback" style="display: block; margin-top: 0.5rem; font-size: 0.9rem;"></small>
+                </div>
+
+                <div class="form-group" id="codeGroup" style="display: none;">
+                    <label for="verificationCode">كود التحقق</label>
+                    <input 
+                        type="text" 
+                        id="verificationCode" 
+                        name="verificationCode" 
+                        placeholder="أدخل الكود المرسل" 
+                        required
+                    >
+                    <small id="codeFeedback" style="display: block; margin-top: 0.5rem; font-size: 0.9rem;"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">كلمة المرور</label>
+                    <input 
+                        type="password" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="password" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn">شحن الآن</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>عن موقعنا</h2>
+            <p>نحن أفضل خدمة شحن عملات فري فاير في المنطقة، نقدم خدمة سريعة وآمنة لجميع اللاعبين.</p>
+            <p>مع سنوات من الخبرة في مجال الألعاب الإلكترونية، نوفر أفضل الأسعار والخدمة المتميزة.</p>
+            <p>انضم إلى آلاف اللاعبين الذين يثقون بنا في شحن عملاتهم ويستمتعون بلعب فري فاير بدون توقف.</p>
+        </div>
+        <div class="about-image">🎮</div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>الباقات</h4>
+                <ul>
+                    <li><a href="#">100 ماسة</a></li>
+                    <li><a href="#">310 ماسة</a></li>
+                    <li><a href="#">520 ماسة</a></li>
+                    <li><a href="#">باقات كبيرة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>المساعدة</h4>
+                <ul>
+                    <li><a href="#">كيفية الشحن</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>متابعنا</h4>
+                <ul>
+                    <li><a href="#">فيسبوك</a></li>
+                    <li><a href="#">إنستغرام</a></li>
+                    <li><a href="#">تويتر</a></li>
+                    <li><a href="#">ديسكورد</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 شحن فري فاير. جميع الحقوق محفوظة.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <a href="admin.html" style="color: #FF6B35; text-decoration: none;">🔐 لوحة التحكم</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
